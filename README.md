@@ -60,10 +60,10 @@ Full reports in [`reports/`](reports/).
 
 ## Repo layout
 
-- `notebooks/` — training notebooks (data embedded, runs on a free T4)
+- training notebooks are kept locally for now (data-embedded, ~855KB); available on request
 - `reports/` — per-version training & evaluation reports
 - `data/` — dataset cards
-- `docs/` — system prompt, price-book design, demo script
+- `docs/` — system prompt, price-book design
 
 ## Status
 
