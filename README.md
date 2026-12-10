@@ -67,7 +67,19 @@ Full reports in [`reports/`](reports/).
 
 ## Status
 
-Demo merchant (Golden Gate Plumbing & HVAC) is fictional; all data is synthetic. Production delivery swaps in the client's own price list — the model reads the table, it doesn't improvise. Telephony layer (Retell/Twilio) is intentionally separate from the dialogue model.
+Demo merchant (Golden Gate Plumbing & HVAC) is fictional; all data is synthetic. Production delivery swaps in the client's own price list — the model reads the table, it doesn't improvise.
+
+Free self-built stack is now end-to-end: Cohere Transcribe 2 Nano (ASR, Apache-2.0) + Groq free-tier Qwen3.8-27B dialogue (streaming, rule-based offline fallback) + Piper TTS, with energy VAD, incremental merge, barge-in detection and pre-synthesized fillers.
+
+| Metric | Measured |
+|---|---|
+| Formal first-audio latency | 1.2–1.8s per turn |
+| Perceived first audio (filler) | 0.4s |
+| 50-question evaluation | 49/50 (gas emergency 10/10 both languages) |
+| Number-correction loop | Pass (EN/ZH), booking state corrected and re-read |
+| English phone numbers under phone-channel + noise | 5/5, 100% digits |
+
+Demo recording (2:01, synthetic caller, real pipeline replies): [demo/bilingual-receptionist-demo.mp3](demo/bilingual-receptionist-demo.mp3). Known limitation: Chinese digit strings can collapse repeated digits (555→55) in ASR; mitigated by digit-by-digit readback and caller correction. Telephony ingress is not yet connected.
 
 ## License
 
